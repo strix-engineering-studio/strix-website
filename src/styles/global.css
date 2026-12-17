@@ -1033,3 +1033,16 @@ img, video { height: auto; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Keep the ImRabo announcement and site navigation pinned as one unit. */
+.site-sticky-shell {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.site-sticky-shell .site-header {
+  position: relative;
+  top: auto;
+  z-index: auto;
+}
