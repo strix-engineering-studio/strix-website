@@ -105,6 +105,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image.replace(/^\/+/
     <!-- End Google Tag Manager (noscript) -->
     <a href="#main" class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
     <div class="relative flex min-h-screen flex-col">
+      <div class="site-sticky-shell">
       <a
         href="https://imrabo.wtf/early-access/"
         target="_blank"
@@ -117,6 +118,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image.replace(/^\/+/
         <span aria-hidden="true" class="text-[#F7931E] transition-transform duration-200 group-hover:translate-x-1">→</span>
       </a>
       <SiteHeader />
+      </div>
       <main id="main" class="relative flex-1"><slot /></main>
       <SiteFooter />
     </div>
