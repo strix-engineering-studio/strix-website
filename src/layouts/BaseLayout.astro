@@ -105,6 +105,17 @@ const imageUrl = image.startsWith("http") ? image : new URL(image.replace(/^\/+/
     <!-- End Google Tag Manager (noscript) -->
     <a href="#main" class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
     <div class="relative flex min-h-screen flex-col">
+      <a
+        href="https://imrabo.wtf/early-access/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Explore ImRabo AI early access"
+        class="group flex min-h-10 items-center justify-center gap-2 bg-[#2A1E17] px-4 py-2 text-center text-[11px] font-medium tracking-[0.04em] text-[#FAF8F3] transition-colors hover:bg-[#3A2B22] sm:gap-3 sm:text-xs"
+      >
+        <span class="inline-flex shrink-0 items-center border border-[#F7931E]/60 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F7931E] sm:text-[10px]">Now open</span>
+        <span>Meet ImRabo AI — get early access</span>
+        <span aria-hidden="true" class="text-[#F7931E] transition-transform duration-200 group-hover:translate-x-1">→</span>
+      </a>
       <SiteHeader />
       <main id="main" class="relative flex-1"><slot /></main>
       <SiteFooter />
