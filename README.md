@@ -60,6 +60,12 @@ The existing Strix identity is retained: burnt orange `#F7931E`, antique gold `#
 
 The former Next.js contact form posted to a Next-specific `/api/contact` endpoint. The Astro branch currently exposes direct email and WhatsApp channels rather than pretending a missing server endpoint is live. Configure a real form provider or a serverless endpoint before reintroducing an online submission form.
 
+## RSS feed
+
+The published Insights collection is available as a standards-based RSS 2.0 feed at [https://strix.website/rss.xml](https://strix.website/rss.xml). The feed is generated at build time from non-draft MDX entries in `src/content/insights/`, includes article metadata and full rendered content, and exposes Atom self-discovery metadata. The base layout advertises the feed to readers and the footer links to it.
+
+The feed can be consumed by RSS readers and RSS-to-social automation services. Automated publishing to LinkedIn or another social network requires a separate authorized integration; RSS alone does not publish posts to those platforms.
+
 ## Deployment
 
 The GitHub Actions workflows run Astro checks and create the static `dist/` output. The deployment workflow publishes that folder to GitHub Pages when changes are pushed to `main`.
