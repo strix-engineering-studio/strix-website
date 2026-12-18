@@ -41,7 +41,7 @@ for (const requiredFile of ["robots.txt", "sitemap-index.xml", "manifest.webmani
 const rssPath = path.join(root, "rss.xml");
 try {
   const rss = await readFile(rssPath, "utf8");
-  if (!rss.startsWith('<?xml version="1.0" encoding="UTF-8"?>') || !/<rss\\b[^>]*version="2\\.0"/.test(rss)) {
+  if (!rss.startsWith('<?xml version="1.0" encoding="UTF-8"?>') || !/<rss\b[^>]*version="2\.0"/.test(rss)) {
     errors.push("dist/rss.xml: missing XML declaration or RSS 2.0 root element");
   }
   for (const required of ["<channel>", "<title>", "<link>", "<description>", "<lastBuildDate>", 'rel="self"', "<item>"]) {
@@ -49,7 +49,7 @@ try {
   }
   if (!rss.includes("xmlns:content=") || !rss.includes("<content:encoded>")) errors.push("dist/rss.xml: missing full-content content:encoded metadata");
   if (!rss.includes("xmlns:atom=") || !rss.includes("xmlns:dc=")) errors.push("dist/rss.xml: missing Atom self-discovery or Dublin Core metadata namespaces");
-  if (/<item>[\\s\\S]*?<title>\\s*<\\/title>/.test(rss)) errors.push("dist/rss.xml: contains an item with an empty title");
+  if (/<item>[\s\S]*?<title>\s*<\/title>/.test(rss)) errors.push("dist/rss.xml: contains an item with an empty title");
 } catch {
   errors.push("dist/rss.xml: required RSS feed is missing or unreadable");
 }
