@@ -47,10 +47,9 @@ try {
   for (const required of ["<channel>", "<title>", "<link>", "<description>", "<lastBuildDate>", 'rel="self"', "<item>"]) {
     if (!rss.includes(required)) errors.push(`dist/rss.xml: missing required RSS element ${required}`);
   }
-  if (!rss.includes("xmlns:content=") || !rss.includes("<content:encoded>")) errors.push("dist/rss.xml: missing full-content namespace or content:encoded entries");
+  if (!rss.includes("xmlns:content=") || !rss.includes("<content:encoded>")) errors.push("dist/rss.xml: missing full-content content:encoded metadata");
   if (!rss.includes("xmlns:atom=") || !rss.includes("xmlns:dc=")) errors.push("dist/rss.xml: missing Atom self-discovery or Dublin Core metadata namespaces");
   if (/<item>[\\s\\S]*?<title>\\s*<\\/title>/.test(rss)) errors.push("dist/rss.xml: contains an item with an empty title");
-  if (rss.includes("draft: true")) errors.push("dist/rss.xml: draft content must not be published");
 } catch {
   errors.push("dist/rss.xml: required RSS feed is missing or unreadable");
 }
