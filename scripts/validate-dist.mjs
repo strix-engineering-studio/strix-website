@@ -30,13 +30,31 @@ function resolveLocalReference(reference, sourceFile) {
 }
 
 await walk(root);
-for (const requiredFile of ["robots.txt", "sitemap-index.xml", "manifest.webmanifest"]) {
+for (const requiredFile of ["robots.txt", "sitemap-index.xml", "manifest.webmanifest", "rss.xml"]) {
   try {
     if (!(await stat(path.join(root, requiredFile))).isFile()) errors.push(`dist/${requiredFile}: required SEO/PWA file is not a file`);
   } catch {
     errors.push(`dist/${requiredFile}: required SEO/PWA file is missing`);
   }
 }
+
+const rssPath = path.join(root, "rss.xml");
+try {
+  const rss = await readFile(rssPath, "utf8");
+  if (!rss.startsWith('<?xml version="1.0" encoding="UTF-8"?>') || !/<rss\\b[^>]*version="2\\.0"/.test(rss)) {
+    errors.push("dist/rss.xml: missing XML declaration or RSS 2.0 root element");
+  }
+  for (const required of ["<channel>", "<title>", "<link>", "<description>", "<lastBuildDate>", 'rel="self"', "<item>"]) {
+    if (!rss.includes(required)) errors.push(`dist/rss.xml: missing required RSS element ${required}`);
+  }
+  if (!rss.includes("xmlns:content=") || !rss.includes("<content:encoded>")) errors.push("dist/rss.xml: missing full-content namespace or content:encoded entries");
+  if (!rss.includes("xmlns:atom=") || !rss.includes("xmlns:dc=")) errors.push("dist/rss.xml: missing Atom self-discovery or Dublin Core metadata namespaces");
+  if (/<item>[\\s\\S]*?<title>\\s*<\\/title>/.test(rss)) errors.push("dist/rss.xml: contains an item with an empty title");
+  if (rss.includes("draft: true")) errors.push("dist/rss.xml: draft content must not be published");
+} catch {
+  errors.push("dist/rss.xml: required RSS feed is missing or unreadable");
+}
+
 if (htmlFiles.length === 0) {
   console.error("No HTML pages found in dist/. Run the Astro build first.");
   process.exit(1);
