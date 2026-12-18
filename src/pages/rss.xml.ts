@@ -1,6 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
-import { renderToString } from "astro/runtime/server/index.js";
+import { getCollection } from "astro:content";
 import type { APIContext } from "astro";
 
 const posts = (await getCollection("insights", ({ data }) => !data.draft))
