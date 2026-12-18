@@ -1,5 +1,6 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
+import { renderToString } from "astro/runtime/server/index.js";
 import type { APIContext } from "astro";
 
 const posts = (await getCollection("insights", ({ data }) => !data.draft))
@@ -13,14 +14,14 @@ export async function GET(context: APIContext) {
   const site = context.site ?? new URL("https://strix.website");
   const items = await Promise.all(posts.map(async (post) => {
     const { Content } = await render(post);
-    const articleHtml = await renderToString(Content);
+    const renderedArticle = await renderToString(Content);
     const articleUrl = new URL(`/insights/${post.id}/`, site).toString();
     const contentHtml = [
       `<p>${escapeXml(post.data.excerpt)}</p>`,
       post.data.cover
         ? `<p><img src="${escapeXml(new URL(post.data.cover, site).toString())}" alt="${escapeXml(post.data.title)}" /></p>`
         : "",
-      articleHtml
+      renderedArticle
     ].join("\n");
 
     return `<item>
